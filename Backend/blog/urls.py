@@ -1,0 +1,29 @@
+"""
+URL configuration for blogproject project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.1/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from .views import BlogListCreateView, SingleBlogView, update_blog_view, update_likes, CommentCreateView, MyPostView, BlogDetailView
+urlpatterns = [
+    path('',BlogListCreateView.as_view(), name='blog-create'), #127.0.0.1:800/blogs/
+    path('single-view/<int:pk>/',SingleBlogView.as_view(), name='single-blog-view'), #127.0.0.1:800/blogs/
+    path('view-update/<int:id>/', update_blog_view, name = 'update_blog'),
+    path('like-update/<int:id>/', update_likes, name = 'update_blog'),
+    path('comment/<int:blog_id>/',CommentCreateView.as_view(),name='comment-create-view' ),
+    path('my_posts/', MyPostView.as_view()),
+    path('<int:pk>/', BlogDetailView.as_view(), name='blog-detail'),
+]
+

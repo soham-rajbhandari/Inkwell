@@ -1,0 +1,30 @@
+
+Copy
+
+/* ============================================================
+   writer-profile.css — Read-only writer profile page
+   Builds on profile.css — only overrides/additions here
+   ============================================================ */
+ 
+/* Hide the Write button in the nav on writer profiles */
+.writer-profile-page .profile-nav-write {
+  display: none;
+}
+ 
+/* Profile card footer on writer profiles — only "Read" link, no action buttons */
+.writer-profile-page .profile-card-footer {
+  justify-content: space-between;
+}
+ 
+/* Subtle "Viewing writer" indicator in the header band */
+.writer-profile-page .profile-badge {
+  background: rgba(90, 86, 81, 0.1);
+  color: var(--text-secondary);
+}
+ 
+/* Remove the pulsing ring — less prominent for other people's profiles */
+.writer-profile-page .profile-avatar-ring {
+  animation: none;
+  border-color: var(--border);
+}
+ 

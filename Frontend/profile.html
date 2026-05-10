@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell — My Profile</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body class="profile-page">
+ 
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar profile-navbar" aria-label="Primary">
+    <a href="index.html" class="navbar-brand">Ink<span>well</span></a>
+    <div class="profile-nav-right">
+      <a href="index.html" class="profile-nav-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Back to feed
+      </a>
+      <a href="createblog.html" class="btn btn-primary profile-nav-write">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Write
+      </a>
+    </div>
+  </nav>
+ 
+  <!-- ══ SKELETON ══ -->
+  <div id="skeletonWrap" class="profile-skeleton-wrap">
+    <div class="profile-skel-header"></div>
+    <div class="profile-skel-body">
+      <div class="profile-skel-line wide"></div>
+      <div class="profile-skel-line medium"></div>
+      <div class="profile-skel-line short"></div>
+    </div>
+    <div class="profile-skel-grid">
+      <div class="profile-skel-card"></div>
+      <div class="profile-skel-card"></div>
+      <div class="profile-skel-card"></div>
+    </div>
+  </div>
+ 
+  <!-- ══ NOT LOGGED IN STATE ══ -->
+  <div id="notLoggedIn" class="profile-empty" style="display:none;">
+    <div class="profile-empty-card">
+      <div class="profile-empty-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <h2>You're not logged in</h2>
+      <p>Sign in to view your profile and manage your posts.</p>
+      <a href="login.html" class="btn btn-primary">Log in</a>
+    </div>
+  </div>
+ 
+  <!-- ══ MAIN PROFILE CONTENT ══ -->
+  <div id="profileWrap" style="display:none;">
+ 
+    <!-- Profile header -->
+    <div class="profile-header-band">
+      <div class="profile-header-inner">
+ 
+        <!-- Avatar -->
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatar"></div>
+          <div class="profile-avatar-ring"></div>
+        </div>
+ 
+        <!-- Info -->
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <h1 class="profile-name" id="profileName">Loading…</h1>
+            <span class="profile-badge">Author</span>
+          </div>
+          <p class="profile-handle" id="profileHandle">@—</p>
+          <p class="profile-email" id="profileEmail"></p>
+ 
+          <!-- Stats row -->
+          <div class="profile-stats-row">
+            <div class="profile-stat">
+              <span class="profile-stat-num" id="statPosts">0</span>
+              <span class="profile-stat-label">Posts</span>
+            </div>
+            <div class="profile-stat-divider"></div>
+            <div class="profile-stat">
+              <span class="profile-stat-num" id="statViews">0</span>
+              <span class="profile-stat-label">Total Views</span>
+            </div>
+            <div class="profile-stat-divider"></div>
+            <div class="profile-stat">
+              <span class="profile-stat-num" id="statLikes">0</span>
+              <span class="profile-stat-label">Total Likes</span>
+            </div>
+          </div>
+        </div>
+ 
+      </div>
+    </div>
+ 
+    <!-- Posts section -->
+    <div class="profile-posts-section">
+      <div class="profile-posts-inner">
+ 
+        <!-- Section heading -->
+        <div class="profile-posts-head">
+          <h2 class="profile-posts-title">My Stories</h2>
+          <span class="profile-posts-count" id="postsCount"></span>
+        </div>
+ 
+        <!-- Empty posts state -->
+        <div id="noPostsMsg" class="profile-no-posts" style="display:none;">
+          <div class="profile-no-posts-card">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            </svg>
+            <p>You haven't published any stories yet.</p>
+            <a href="createblog.html" class="btn btn-primary">Write your first post</a>
+          </div>
+        </div>
+ 
+        <!-- Posts grid -->
+        <div id="myPostsList" class="profile-posts-grid"></div>
+ 
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer profile-footer">
+    <div class="footer-brand">Ink<span>well</span></div>
+    <p class="footer-copy">© 2026 Inkwell. All rights reserved.</p>
+  </footer>
+ 
+  <!-- ══ TOAST ══ -->
+  <div class="toast" id="toast"></div>
+ 
+  <!-- ══ EDIT MODAL ══ -->
+  <div id="editModal" class="edit-modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="edit-modal-box">
+      <div class="edit-modal-header">
+        <h2 class="edit-modal-title" id="editModalTitle">Edit Post</h2>
+        <button class="edit-modal-close" id="editModalClose" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+ 
+      <div class="edit-modal-body">
+        <div class="edit-field-group">
+          <label class="edit-field-label" for="editTitle">Title</label>
+          <input type="text" id="editTitle" class="edit-field-input" placeholder="Post title…" maxlength="160" />
+        </div>
+        <div class="edit-field-group">
+          <label class="edit-field-label" for="editContent">Content</label>
+          <textarea id="editContent" class="edit-field-textarea" placeholder="Post content…" rows="8"></textarea>
+        </div>
+        <div class="edit-field-group">
+          <label class="edit-field-label">Cover image <span class="edit-field-optional">(optional — leave empty to keep existing)</span></label>
+          <label class="edit-upload-zone" id="editUploadZone" for="editImage">
+            <img id="editImagePreview" class="edit-upload-preview" alt="" style="display:none;" />
+            <div id="editUploadInner" class="edit-upload-inner">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <span>Click to upload new image</span>
+            </div>
+            <input type="file" id="editImage" accept="image/*" class="edit-file-input" />
+          </label>
+        </div>
+      </div>
+ 
+      <div class="edit-modal-footer">
+        <p class="edit-modal-msg" id="editModalMsg"></p>
+        <div class="edit-modal-actions">
+          <button class="btn btn-secondary" id="editCancelBtn">Cancel</button>
+          <button class="btn btn-primary" id="editSaveBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ══ JAVASCRIPT ══ -->
+  <script>
+    (function () {
+ 
+      var MEDIA_BASE    = "http://127.0.0.1:8000";
+      var API_MY_POSTS  = "http://127.0.0.1:8000/blogs/my_posts/";
+ 
+      /* ── Helpers ── */
+      function mediaUrl(path) {
+        if (!path) return "";
+        var s = String(path);
+        if (s.indexOf("http") === 0) return s;
+        return MEDIA_BASE + (s.charAt(0) === "/" ? s : "/" + s);
+      }
+ 
+      function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+ 
+      function excerpt(text, n) {
+        var t = (text || "").replace(/<[^>]+>/g, "").trim();
+        return t.length <= n ? t : t.slice(0, n) + "…";
+      }
+ 
+      function formatDate(iso) {
+        try {
+          return new Date(iso).toLocaleDateString("en-US", {
+            month: "short", day: "numeric", year: "numeric"
+          });
+        } catch (e) { return ""; }
+      }
+ 
+      function avatarGradient(str) {
+        var s = String(str || "user");
+        var h = 0;
+        for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+        var h1 = h % 360, h2 = (h1 + 48) % 360;
+        return "linear-gradient(135deg, hsl(" + h1 + ",62%,46%), hsl(" + h2 + ",52%,36%))";
+      }
+ 
+      function showToast(msg, type) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.className = "toast show " + (type || "");
+        setTimeout(function () { t.className = "toast"; }, 2800);
+      }
+ 
+      /* ── Skeleton / state switches ── */
+      function showSkeleton() {
+        document.getElementById("skeletonWrap").style.display  = "block";
+        document.getElementById("profileWrap").style.display   = "none";
+        document.getElementById("notLoggedIn").style.display   = "none";
+      }
+ 
+      function showProfile() {
+        document.getElementById("skeletonWrap").style.display  = "none";
+        document.getElementById("profileWrap").style.display   = "block";
+        document.getElementById("notLoggedIn").style.display   = "none";
+      }
+ 
+      function showNotLoggedIn() {
+        document.getElementById("skeletonWrap").style.display  = "none";
+        document.getElementById("profileWrap").style.display   = "none";
+        document.getElementById("notLoggedIn").style.display   = "block";
+      }
+ 
+      /* ── Decode JWT to get user info ── */
+      function decodeToken(token) {
+        try {
+          var base64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+          var padded = base64 + "==".slice(0, (4 - base64.length % 4) % 4);
+          return JSON.parse(atob(padded));
+        } catch (e) {
+          return null;
+        }
+      }
+ 
+      /* ── Render profile header ── */
+      function renderProfileHeader(user, posts) {
+        var firstName = user.first_name || "";
+        var lastName  = user.last_name  || "";
+        var fullName  = (firstName + " " + lastName).trim() || "Inkwell Author";
+        var email     = user.email || "";
+        var handle    = email ? email.split("@")[0] : "writer";
+ 
+        // Profile picture — check the typo field name
+        var picRaw = user.prfile_picture || user.profile_picture || "";
+        var picSrc = mediaUrl(picRaw);
+ 
+        // Avatar element
+        var avatarEl = document.getElementById("profileAvatar");
+        if (picSrc) {
+          avatarEl.innerHTML = '<img src="' + picSrc + '" alt="' + escapeHtml(fullName) + '" />';
+          avatarEl.style.background = "transparent";
+        } else {
+          avatarEl.style.background = avatarGradient(email || fullName);
+          avatarEl.textContent      = (fullName[0] || "?").toUpperCase();
+        }
+ 
+        // Text fields
+        document.getElementById("profileName").textContent   = fullName;
+        document.getElementById("profileHandle").textContent = "@" + handle;
+        document.getElementById("profileEmail").textContent  = email;
+        document.title = fullName + " — Inkwell";
+ 
+        // Aggregate stats from posts
+        var totalViews = 0, totalLikes = 0;
+        posts.forEach(function (p) {
+          totalViews += p.view_count  || 0;
+          totalLikes += p.like_count  || 0;
+        });
+ 
+        document.getElementById("statPosts").textContent  = posts.length;
+        document.getElementById("statViews").textContent  = totalViews;
+        document.getElementById("statLikes").textContent  = totalLikes;
+      }
+ 
+      /* ── Build a single post card ── */
+      function buildPostCard(post) {
+        var title    = escapeHtml(post.title || "Untitled");
+        var preview  = escapeHtml(excerpt(post.content, 160));
+        var date     = formatDate(post.created_at);
+        var postUrl  = "singleblogview.html?id=" + post.id;
+        var coverRaw = post.profile_picture || "";
+        var coverSrc = mediaUrl(coverRaw);
+ 
+        var coverHtml = coverSrc
+          ? '<a href="' + postUrl + '" class="profile-card-cover"><img src="' + coverSrc + '" alt="' + title + '" /></a>'
+          : '<a href="' + postUrl + '" class="profile-card-cover profile-card-cover--empty">'
+              + '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">'
+              + '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>'
+              + '</svg></a>';
+ 
+        return '<article class="profile-post-card">'
+          + coverHtml
+          + '<div class="profile-card-body">'
+            + '<div class="profile-card-meta">'
+              + '<span class="profile-card-date">' + date + '</span>'
+            + '</div>'
+            + '<h3 class="profile-card-title"><a href="' + postUrl + '">' + title + '</a></h3>'
+            + '<p class="profile-card-excerpt">' + preview + '</p>'
+            + '<div class="profile-card-footer">'
+              + '<div class="profile-card-stats">'
+                + '<span class="profile-card-stat" title="Views">'
+                  + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+                  + (post.view_count || 0)
+                + '</span>'
+                + '<span class="profile-card-stat" title="Likes">'
+                  + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+                  + (post.like_count || 0)
+                + '</span>'
+                + '<span class="profile-card-stat" title="Comments">'
+                  + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+                  + (post.total_comments || 0)
+                + '</span>'
+              + '</div>'
+              + '<div class="profile-card-actions">'
+                + '<a href="' + postUrl + '" class="profile-card-read">Read</a>'
+                + '<button class="profile-card-edit" data-id="' + post.id + '" data-title="' + title + '" title="Edit post">'
+                  + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>'
+                + '</button>'
+                + '<button class="profile-card-delete" data-id="' + post.id + '" title="Delete post">'
+                  + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>'
+                + '</button>'
+              + '</div>'
+            + '</div>'
+          + '</div>'
+        + '</article>';
+      }
+ 
+      /* ── Render posts grid ── */
+      function renderPosts(posts) {
+        var grid     = document.getElementById("myPostsList");
+        var countEl  = document.getElementById("postsCount");
+        var noPostEl = document.getElementById("noPostsMsg");
+ 
+        countEl.textContent = posts.length === 1 ? "1 story" : posts.length + " stories";
+ 
+        if (posts.length === 0) {
+          grid.style.display     = "none";
+          noPostEl.style.display = "block";
+          return;
+        }
+ 
+        noPostEl.style.display = "none";
+        grid.style.display     = "";
+        grid.innerHTML = posts.map(buildPostCard).join("");
+ 
+        // Wire delete buttons
+        grid.querySelectorAll(".profile-card-delete").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            deletePost(this.dataset.id, this);
+          });
+        });
+ 
+        // Wire edit buttons
+        grid.querySelectorAll(".profile-card-edit").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openEditModal(this.dataset.id);
+          });
+        });
+      }
+ 
+      /* ── Delete a post ── */
+      async function deletePost(postId, btn) {
+        if (!confirm("Delete this post permanently?")) return;
+ 
+        var token = localStorage.getItem("token");
+        btn.disabled = true;
+ 
+        try {
+          var res = await fetch("http://127.0.0.1:8000/blogs/" + postId + "/", {
+            method: "DELETE",
+            headers: { "Authorization": "Bearer " + token }
+          });
+ 
+          if (res.ok || res.status === 204) {
+            // Remove card from DOM
+            var card = btn.closest(".profile-post-card");
+            card.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+            card.style.opacity    = "0";
+            card.style.transform  = "scale(0.95)";
+            setTimeout(function () {
+              card.remove();
+              // Update counts
+              var remaining = document.querySelectorAll(".profile-post-card").length;
+              document.getElementById("statPosts").textContent  = remaining;
+              document.getElementById("postsCount").textContent =
+                remaining === 1 ? "1 story" : remaining + " stories";
+              if (remaining === 0) {
+                document.getElementById("myPostsList").style.display = "none";
+                document.getElementById("noPostsMsg").style.display  = "block";
+              }
+            }, 300);
+            showToast("Post deleted.", "success");
+          } else {
+            showToast("Could not delete post.", "error");
+            btn.disabled = false;
+          }
+        } catch (err) {
+          showToast("Network error.", "error");
+          btn.disabled = false;
+        }
+      }
+ 
+      /* ── Edit Modal Logic ── */
+      var editingPostId = null;
+ 
+      function openEditModal(postId) {
+        editingPostId = postId;
+ 
+        // Find the post data from the grid card
+        var card      = document.querySelector('.profile-card-delete[data-id="' + postId + '"]').closest(".profile-post-card");
+        var titleText = card.querySelector(".profile-card-title a").textContent || "";
+        var bodyText  = card.querySelector(".profile-card-excerpt").textContent || "";
+ 
+        // Populate fields
+        document.getElementById("editTitle").value   = titleText;
+        document.getElementById("editContent").value = bodyText;
+        document.getElementById("editModalMsg").textContent = "";
+        document.getElementById("editModalMsg").className  = "edit-modal-msg";
+ 
+        // Reset image preview
+        document.getElementById("editImagePreview").style.display = "none";
+        document.getElementById("editUploadInner").style.display  = "";
+        document.getElementById("editImage").value = "";
+ 
+        // Show modal
+        document.getElementById("editModal").style.display = "flex";
+        document.body.style.overflow = "hidden";
+        document.getElementById("editTitle").focus();
+      }
+ 
+      function closeEditModal() {
+        document.getElementById("editModal").style.display = "none";
+        document.body.style.overflow = "";
+        editingPostId = null;
+      }
+ 
+      // Image preview inside modal
+      document.getElementById("editImage").addEventListener("change", function () {
+        var file = this.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          var preview = document.getElementById("editImagePreview");
+          preview.src = e.target.result;
+          preview.style.display = "block";
+          document.getElementById("editUploadInner").style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      });
+ 
+      // Close on overlay click
+      document.getElementById("editModal").addEventListener("click", function (e) {
+        if (e.target === this) closeEditModal();
+      });
+ 
+      document.getElementById("editModalClose").addEventListener("click", closeEditModal);
+      document.getElementById("editCancelBtn").addEventListener("click", closeEditModal);
+ 
+      // Close on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeEditModal();
+      });
+ 
+      // Save changes — PATCH to /blogs/<id>/
+      document.getElementById("editSaveBtn").addEventListener("click", async function () {
+        if (!editingPostId) return;
+ 
+        var title   = document.getElementById("editTitle").value.trim();
+        var content = document.getElementById("editContent").value.trim();
+        var msgEl   = document.getElementById("editModalMsg");
+        var saveBtn = this;
+ 
+        if (!title) {
+          msgEl.textContent  = "Title cannot be empty.";
+          msgEl.className    = "edit-modal-msg edit-modal-msg--error";
+          return;
+        }
+        if (!content) {
+          msgEl.textContent  = "Content cannot be empty.";
+          msgEl.className    = "edit-modal-msg edit-modal-msg--error";
+          return;
+        }
+ 
+        var token = localStorage.getItem("token");
+        saveBtn.disabled    = true;
+        saveBtn.textContent = "Saving…";
+        msgEl.textContent   = "";
+ 
+        try {
+          var formData = new FormData();
+          formData.append("title",   title);
+          formData.append("content", content);
+ 
+          var imageFile = document.getElementById("editImage").files[0];
+          if (imageFile) formData.append("profile_picture", imageFile);
+ 
+          var res = await fetch("http://127.0.0.1:8000/blogs/" + editingPostId + "/", {
+            method: "PATCH",
+            headers: { "Authorization": "Bearer " + token },
+            body: formData
+          });
+ 
+          if (res.ok) {
+            var updated = await res.json();
+ 
+            // Update the card in the DOM without full reload
+            var card = document.querySelector('.profile-card-delete[data-id="' + editingPostId + '"]').closest(".profile-post-card");
+            card.querySelector(".profile-card-title a").textContent  = updated.title || title;
+            card.querySelector(".profile-card-excerpt").textContent  = (updated.content || content).slice(0, 160) + "…";
+ 
+            // Update cover image if new one was uploaded
+            if (imageFile) {
+              var coverEl = card.querySelector(".profile-card-cover img");
+              if (coverEl) {
+                coverEl.src = URL.createObjectURL(imageFile);
+              }
+            }
+ 
+            showToast("Post updated successfully!", "success");
+            closeEditModal();
+          } else {
+            var errData = await res.json().catch(function () { return {}; });
+            msgEl.textContent = errData.detail || "Failed to save changes.";
+            msgEl.className   = "edit-modal-msg edit-modal-msg--error";
+          }
+        } catch (err) {
+          msgEl.textContent = "Network error — is the server running?";
+          msgEl.className   = "edit-modal-msg edit-modal-msg--error";
+        } finally {
+          saveBtn.disabled  = false;
+          saveBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Save Changes';
+        }
+      });
+ 
+      /* ── Main fetch ── */
+      async function loadProfile() {
+        showSkeleton();
+ 
+        var token = localStorage.getItem("token");
+        if (!token) {
+          showNotLoggedIn();
+          return;
+        }
+ 
+        // Decode basic user info from JWT
+        var payload = decodeToken(token);
+ 
+        try {
+          var res = await fetch(API_MY_POSTS, {
+            headers: { "Authorization": "Bearer " + token }
+          });
+ 
+          if (res.status === 401) {
+            // Token expired or invalid
+            localStorage.removeItem("token");
+            showNotLoggedIn();
+            return;
+          }
+ 
+          if (!res.ok) throw new Error("API error");
+ 
+          var posts = await res.json();
+          // Normalize paginated or plain array
+          if (!Array.isArray(posts) && posts.results) posts = posts.results;
+ 
+          // Build user object — from first post's author if available,
+          // otherwise fall back to JWT payload fields
+          var user = {};
+          if (posts.length > 0 && posts[0].author) {
+            user = posts[0].author;
+          } else if (payload) {
+            user = {
+              email:      payload.email      || "",
+              first_name: payload.first_name || "",
+              last_name:  payload.last_name  || "",
+            };
+          }
+ 
+          // Sort posts newest first
+          posts.sort(function (a, b) {
+            return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+          });
+ 
+          renderProfileHeader(user, posts);
+          renderPosts(posts);
+          showProfile();
+ 
+        } catch (err) {
+          console.error("Profile load error:", err);
+          showToast("Could not load profile. Is the server running?", "error");
+          document.getElementById("skeletonWrap").style.display = "none";
+        }
+      }
+ 
+      loadProfile();
+ 
+    })();
+  </script>
+</body>
+</html>

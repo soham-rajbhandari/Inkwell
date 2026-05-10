@@ -1,0 +1,524 @@
+/* ============================================================
+   createblog.css — Inkwell Create Post page
+   Scoped: body.create-page
+   Matches: style.css design tokens (warm cream, Playfair, red accent)
+   ============================================================ */
+ 
+body.create-page {
+  --create-max: 1100px;
+  --create-editor-max: 640px;
+  --create-sidebar: 300px;
+  --nav-h: 64px;
+  padding-top: var(--nav-h);
+  background: var(--bg);
+}
+ 
+/* ══ NAVBAR ══ */
+body.create-page .create-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: var(--nav-h);
+  padding: 0 5vw;
+  background: rgba(250, 249, 246, 0.95);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+ 
+.create-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.create-nav-cancel {
+  font-size: 0.875rem;
+  padding: 8px 18px;
+}
+ 
+.create-nav-publish {
+  font-size: 0.875rem;
+  padding: 9px 22px;
+  border-radius: var(--radius);
+}
+ 
+/* ══ PAGE LAYOUT ══ */
+.create-wrap {
+  max-width: var(--create-max);
+  margin: 0 auto;
+  padding: 48px 5vw 80px;
+  display: grid;
+  grid-template-columns: 1fr var(--create-sidebar);
+  gap: 40px;
+  align-items: start;
+}
+ 
+@media (max-width: 900px) {
+  .create-wrap {
+    grid-template-columns: 1fr;
+    padding: 32px 5vw 60px;
+  }
+}
+ 
+/* ══ EDITOR COLUMN ══ */
+.create-editor {
+  max-width: var(--create-editor-max);
+  width: 100%;
+}
+ 
+/* Eyebrow label */
+.create-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  animation: createFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+ 
+.create-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: createPulse 2s ease-in-out infinite;
+}
+ 
+@keyframes createPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.75); }
+}
+ 
+/* ══ TITLE INPUT ══ */
+.create-title-wrap {
+  margin-bottom: 0;
+  animation: createFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+ 
+.create-title-input {
+  width: 100%;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  padding: 0;
+  caret-color: var(--accent);
+}
+ 
+.create-title-input::placeholder {
+  color: rgba(154, 148, 144, 0.55);
+}
+ 
+.create-title-underline {
+  height: 2px;
+  background: var(--border);
+  margin-top: 14px;
+  border-radius: 2px;
+  transition: background 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.create-title-underline::after {
+  content: '';
+  position: absolute;
+  left: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 2px;
+}
+ 
+.create-title-input:focus ~ .create-title-underline::after {
+  left: 0;
+}
+ 
+/* ══ RULE DIVIDER ══ */
+.create-rule {
+  height: 1px;
+  background: var(--border);
+  margin: 22px 0;
+  animation: createFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+ 
+/* ══ BODY CONTENT INPUT ══ */
+.create-body-wrap {
+  animation: createFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  margin-bottom: 36px;
+}
+ 
+.create-body-input {
+  width: 100%;
+  min-height: 280px;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 0;
+  caret-color: var(--accent);
+}
+ 
+.create-body-input::placeholder {
+  color: rgba(154, 148, 144, 0.55);
+  font-style: italic;
+}
+ 
+/* ══ UPLOAD SECTION ══ */
+.create-upload-section {
+  animation: createFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  margin-bottom: 28px;
+}
+ 
+.create-upload-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+ 
+.create-upload-label span {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+ 
+.create-upload-zone {
+  display: block;
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  position: relative;
+  min-height: 140px;
+}
+ 
+.create-upload-zone:hover,
+.create-upload-zone.drag-over {
+  border-color: rgba(192, 57, 43, 0.4);
+  background: rgba(192, 57, 43, 0.03);
+  box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.06);
+}
+ 
+.create-upload-zone.drag-over {
+  border-style: solid;
+}
+ 
+.create-upload-zone.has-image {
+  border-style: solid;
+  border-color: rgba(192, 57, 43, 0.25);
+  min-height: unset;
+}
+ 
+.create-upload-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  gap: 10px;
+  text-align: center;
+}
+ 
+.create-upload-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(192, 57, 43, 0.07);
+  border: 1px solid rgba(192, 57, 43, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 4px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+ 
+.create-upload-zone:hover .create-upload-icon {
+  background: rgba(192, 57, 43, 0.12);
+  transform: translateY(-2px);
+}
+ 
+.create-upload-hint {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+ 
+.create-upload-hint strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+ 
+.create-upload-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+ 
+/* Image preview inside upload zone */
+.create-upload-preview {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+ 
+/* Hidden file input */
+.create-file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+ 
+/* File name display */
+.create-file-name {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 500;
+  display: none;
+}
+ 
+/* ══ MOBILE SUBMIT BUTTON ══ */
+.create-mobile-submit {
+  display: none;
+  margin-bottom: 16px;
+}
+ 
+.create-submit-btn {
+  width: 100%;
+  padding: 13px 24px;
+  font-size: 0.9375rem;
+  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+ 
+@media (max-width: 900px) {
+  .create-mobile-submit {
+    display: block;
+  }
+ 
+  /* Hide nav publish on mobile — use the in-form button instead */
+  .create-nav-publish {
+    display: none;
+  }
+}
+ 
+/* ══ STATUS MESSAGE ══ */
+.create-message {
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-height: 20px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: none;
+}
+ 
+.create-message.visible {
+  opacity: 1;
+  display: block;
+}
+ 
+.create-message--success {
+  background: rgba(22, 101, 52, 0.08);
+  border: 1px solid rgba(22, 101, 52, 0.2);
+  color: #166534;
+}
+ 
+.create-message--error {
+  background: rgba(153, 27, 27, 0.07);
+  border: 1px solid rgba(153, 27, 27, 0.18);
+  color: #991b1b;
+}
+ 
+/* ══ SIDEBAR ══ */
+.create-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: createFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+ 
+@media (max-width: 900px) {
+  .create-sidebar {
+    position: static;
+    order: -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+ 
+@media (max-width: 560px) {
+  .create-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+ 
+/* Tips card */
+.create-tips-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  box-shadow: var(--shadow-sm);
+}
+ 
+.create-tips-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+ 
+.create-tips-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+ 
+.create-tips-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+ 
+.create-tip-num {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(192, 57, 43, 0.3);
+  flex-shrink: 0;
+  line-height: 1.3;
+  min-width: 24px;
+}
+ 
+.create-tips-list li > div {
+  min-width: 0;
+}
+ 
+.create-tips-list strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+ 
+.create-tips-list p {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+ 
+/* Stats card */
+.create-tips-card--stat {
+  padding: 18px 20px;
+}
+ 
+.create-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+ 
+.create-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+ 
+.create-stat-num {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+ 
+.create-stat-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+ 
+.create-stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+ 
+/* ══ ANIMATIONS ══ */
+@keyframes createFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+ 
+/* ══ FOCUS STYLE for accessibility ══ */
+.create-title-input:focus,
+.create-body-input:focus {
+  outline: none;
+}
+ 
+/* ══ DISABLED BUTTON STATE ══ */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}

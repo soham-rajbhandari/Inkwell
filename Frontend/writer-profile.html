@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell — Writer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="profile.css" />
+  <link rel="stylesheet" href="writer-profile.css" />
+</head>
+<body class="profile-page writer-profile-page">
+ 
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar profile-navbar" aria-label="Primary">
+    <a href="index.html" class="navbar-brand">Ink<span>well</span></a>
+    <div class="profile-nav-right">
+      <a href="index.html" class="profile-nav-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Back to feed
+      </a>
+    </div>
+  </nav>
+ 
+  <!-- ══ SKELETON ══ -->
+  <div id="skeletonWrap" class="profile-skeleton-wrap">
+    <div class="profile-skel-header"></div>
+    <div class="profile-skel-body">
+      <div class="profile-skel-line wide"></div>
+      <div class="profile-skel-line medium"></div>
+      <div class="profile-skel-line short"></div>
+    </div>
+    <div class="profile-skel-grid">
+      <div class="profile-skel-card"></div>
+      <div class="profile-skel-card"></div>
+      <div class="profile-skel-card"></div>
+    </div>
+  </div>
+ 
+  <!-- ══ ERROR STATE ══ -->
+  <div id="errorWrap" class="profile-empty" style="display:none;">
+    <div class="profile-empty-card">
+      <div class="profile-empty-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h2>Writer not found</h2>
+      <p>This profile may not exist or the link is broken.</p>
+      <a href="index.html" class="btn btn-primary">Back to feed</a>
+    </div>
+  </div>
+ 
+  <!-- ══ MAIN CONTENT ══ -->
+  <div id="profileWrap" style="display:none;">
+ 
+    <!-- Profile header band -->
+    <div class="profile-header-band">
+      <div class="profile-header-inner">
+ 
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatar"></div>
+          <div class="profile-avatar-ring"></div>
+        </div>
+ 
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <h1 class="profile-name" id="profileName">—</h1>
+            <span class="profile-badge">Author</span>
+          </div>
+          <p class="profile-handle" id="profileHandle">@—</p>
+ 
+          <div class="profile-stats-row">
+            <div class="profile-stat">
+              <span class="profile-stat-num" id="statPosts">0</span>
+              <span class="profile-stat-label">Posts</span>
+            </div>
+            <div class="profile-stat-divider"></div>
+            <div class="profile-stat">
+              <span class="profile-stat-num" id="statViews">0</span>
+              <span class="profile-stat-label">Total Views</span>
+            </div>
+            <div class="profile-stat-divider"></div>
+            <div class="profile-stat">
+              <span class="profile-stat-num" id="statLikes">0</span>
+              <span class="profile-stat-label">Total Likes</span>
+            </div>
+          </div>
+        </div>
+ 
+      </div>
+    </div>
+ 
+    <!-- Posts section -->
+    <div class="profile-posts-section">
+      <div class="profile-posts-inner">
+ 
+        <div class="profile-posts-head">
+          <h2 class="profile-posts-title" id="postsHeading">Stories</h2>
+          <span class="profile-posts-count" id="postsCount"></span>
+        </div>
+ 
+        <div id="noPostsMsg" class="profile-no-posts" style="display:none;">
+          <div class="profile-no-posts-card">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            </svg>
+            <p>This writer hasn't published any stories yet.</p>
+          </div>
+        </div>
+ 
+        <!-- READ-ONLY grid — no edit/delete buttons -->
+        <div id="writerPostsList" class="profile-posts-grid"></div>
+ 
+      </div>
+    </div>
+ 
+  </div>
+ 
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer profile-footer">
+    <div class="footer-brand">Ink<span>well</span></div>
+    <p class="footer-copy">© 2026 Inkwell. All rights reserved.</p>
+  </footer>
+ 
+  <div class="toast" id="toast"></div>
+ 
+  <!-- ══ JAVASCRIPT ══ -->
+  <script>
+    (function () {
+ 
+      var MEDIA_BASE  = "http://127.0.0.1:8000";
+      var API_BLOGS   = "http://127.0.0.1:8000/blogs/";
+      var API_WRITERS = "http://127.0.0.1:8000/user/api/writers/";
+ 
+      var writerId = new URLSearchParams(window.location.search).get("id");
+ 
+      /* ── Helpers ── */
+      function mediaUrl(path) {
+        if (!path) return "";
+        var s = String(path);
+        return s.indexOf("http") === 0 ? s : MEDIA_BASE + (s[0] === "/" ? s : "/" + s);
+      }
+ 
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+ 
+      function excerpt(text, n) {
+        var t = (text || "").replace(/<[^>]+>/g, "").trim();
+        return t.length <= n ? t : t.slice(0, n) + "…";
+      }
+ 
+      function formatDate(iso) {
+        try {
+          return new Date(iso).toLocaleDateString("en-US", {
+            month: "short", day: "numeric", year: "numeric"
+          });
+        } catch (e) { return ""; }
+      }
+ 
+      function avatarGradient(str) {
+        var s = String(str || "user"), h = 0;
+        for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+        var h1 = h % 360, h2 = (h1 + 48) % 360;
+        return "linear-gradient(135deg,hsl(" + h1 + ",62%,46%),hsl(" + h2 + ",52%,36%))";
+      }
+ 
+      function showToast(msg, type) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.className = "toast show " + (type || "");
+        setTimeout(function () { t.className = "toast"; }, 2800);
+      }
+ 
+      /* ── State switches ── */
+      function show(id)  { document.getElementById(id).style.display = "block"; }
+      function hide(id)  { document.getElementById(id).style.display = "none";  }
+ 
+      function showSkeleton() { show("skeletonWrap"); hide("profileWrap"); hide("errorWrap"); }
+      function showProfile()  { hide("skeletonWrap"); show("profileWrap"); hide("errorWrap"); }
+      function showError()    { hide("skeletonWrap"); hide("profileWrap"); show("errorWrap"); }
+ 
+      /* ── Render header ── */
+      function renderHeader(user, posts) {
+        var first  = user.first_name || "";
+        var last   = user.last_name  || "";
+        var name   = (first + " " + last).trim() || "Inkwell Author";
+        var email  = user.email || "";
+        var handle = email ? email.split("@")[0] : "writer";
+ 
+        // Avatar — support both prfile_picture (typo) and profile_picture
+        var picRaw = user.prfile_picture || user.profile_picture || "";
+        var picSrc = mediaUrl(picRaw);
+        var avatarEl = document.getElementById("profileAvatar");
+ 
+        if (picSrc) {
+          avatarEl.innerHTML = '<img src="' + picSrc + '" alt="' + escapeHtml(name) + '" />';
+          avatarEl.style.background = "transparent";
+        } else {
+          avatarEl.style.background = avatarGradient(email || name);
+          avatarEl.textContent      = (name[0] || "?").toUpperCase();
+        }
+ 
+        document.getElementById("profileName").textContent   = name;
+        document.getElementById("profileHandle").textContent = "@" + handle;
+        document.getElementById("postsHeading").textContent  = name.split(" ")[0] + "'s Stories";
+        document.title = name + " — Inkwell";
+ 
+        var totalViews = 0, totalLikes = 0;
+        posts.forEach(function (p) {
+          totalViews += p.view_count || 0;
+          totalLikes += p.like_count || 0;
+        });
+ 
+        document.getElementById("statPosts").textContent = posts.length;
+        document.getElementById("statViews").textContent = totalViews;
+        document.getElementById("statLikes").textContent = totalLikes;
+      }
+ 
+      /* ── Build read-only post card ── */
+      function buildCard(post) {
+        var title    = escapeHtml(post.title || "Untitled");
+        var preview  = escapeHtml(excerpt(post.content, 160));
+        var date     = formatDate(post.created_at);
+        var postUrl  = "singleblogview.html?id=" + post.id;
+        var coverSrc = mediaUrl(post.profile_picture || "");
+ 
+        var coverHtml = coverSrc
+          ? '<a href="' + postUrl + '" class="profile-card-cover"><img src="' + coverSrc + '" alt="' + title + '" /></a>'
+          : '<a href="' + postUrl + '" class="profile-card-cover profile-card-cover--empty">'
+              + '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">'
+              + '<rect x="3" y="3" width="18" height="18" rx="2"/>'
+              + '<circle cx="8.5" cy="8.5" r="1.5"/>'
+              + '<path d="M21 15l-5-5L5 21"/>'
+              + '</svg></a>';
+ 
+        return (
+          '<article class="profile-post-card">'
+            + coverHtml
+            + '<div class="profile-card-body">'
+              + '<div class="profile-card-meta"><span class="profile-card-date">' + date + '</span></div>'
+              + '<h3 class="profile-card-title"><a href="' + postUrl + '">' + title + '</a></h3>'
+              + '<p class="profile-card-excerpt">' + preview + '</p>'
+              + '<div class="profile-card-footer">'
+                + '<div class="profile-card-stats">'
+                  + '<span class="profile-card-stat" title="Views">'
+                    + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+                    + (post.view_count || 0)
+                  + '</span>'
+                  + '<span class="profile-card-stat" title="Likes">'
+                    + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+                    + (post.like_count || 0)
+                  + '</span>'
+                  + '<span class="profile-card-stat" title="Comments">'
+                    + '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+                    + (post.total_comments || 0)
+                  + '</span>'
+                + '</div>'
+                /* No edit or delete — read-only view */
+                + '<a href="' + postUrl + '" class="profile-card-read">Read</a>'
+              + '</div>'
+            + '</div>'
+          + '</article>'
+        );
+      }
+ 
+      /* ── Render posts grid ── */
+      function renderPosts(posts) {
+        var grid    = document.getElementById("writerPostsList");
+        var countEl = document.getElementById("postsCount");
+        var noPosts = document.getElementById("noPostsMsg");
+ 
+        countEl.textContent = posts.length === 1 ? "1 story" : posts.length + " stories";
+ 
+        if (posts.length === 0) {
+          grid.style.display    = "none";
+          noPosts.style.display = "block";
+          return;
+        }
+ 
+        noPosts.style.display = "none";
+        grid.style.display    = "";
+        grid.innerHTML = posts.map(buildCard).join("");
+      }
+ 
+      /* ── Fetch ALL blog pages ── */
+      async function fetchAllBlogs() {
+        var all = [], nextUrl = API_BLOGS;
+        while (nextUrl) {
+          var res  = await fetch(nextUrl, { cache: "no-store" });
+          var raw  = await res.json();
+          var page = Array.isArray(raw) ? raw : (raw.results || []);
+          all      = all.concat(page);
+          nextUrl  = (raw && raw.next) ? raw.next : null;
+        }
+        return all;
+      }
+ 
+      /* ── Main load ── */
+      async function loadWriterProfile() {
+        showSkeleton();
+        if (!writerId) { showError(); return; }
+ 
+        try {
+          // Fetch writers list and all blogs in parallel
+          var results = await Promise.all([
+            fetch(API_WRITERS, { cache: "no-store" }).then(function (r) { return r.json(); }),
+            fetchAllBlogs()
+          ]);
+ 
+          var writersRaw = results[0];
+          var allBlogs   = results[1];
+          var writers    = Array.isArray(writersRaw) ? writersRaw : (writersRaw.results || []);
+ 
+          // Find writer by ID in the writers list
+          var writer = writers.find(function (w) {
+            return String(w.id) === String(writerId);
+          });
+ 
+          // Fallback: get writer info from blog.author if not in writers list
+          if (!writer) {
+            var blogMatch = allBlogs.find(function (b) {
+              return b.author && String(b.author.id) === String(writerId);
+            });
+            if (blogMatch) writer = blogMatch.author;
+          }
+ 
+          if (!writer) { showError(); return; }
+ 
+          // Filter this writer's posts and sort newest first
+          var writerPosts = allBlogs
+            .filter(function (b) {
+              return b.author && String(b.author.id) === String(writerId);
+            })
+            .sort(function (a, b) {
+              return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+            });
+ 
+          renderHeader(writer, writerPosts);
+          renderPosts(writerPosts);
+          showProfile();
+ 
+        } catch (err) {
+          console.error("Writer profile error:", err);
+          showError();
+        }
+      }
+ 
+      loadWriterProfile();
+ 
+    })();
+  </script>
+ 
+</body>
+</html>

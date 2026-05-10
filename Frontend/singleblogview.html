@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell — Post</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="singleblogview.css" />
+</head>
+<body class="single-page">
+ 
+  <!-- ══ NAVBAR ══ -->
+  <nav class="navbar single-navbar" aria-label="Primary">
+    <a href="index.html" class="navbar-brand">Ink<span>well</span></a>
+    <div class="single-nav-right">
+      <a href="index.html" class="single-nav-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Back to feed
+      </a>
+    </div>
+  </nav>
+ 
+  <!-- ══ LOADING SKELETON ══ -->
+  <div id="skeletonWrap" class="single-skeleton-wrap">
+    <div class="single-skel-hero"></div>
+    <div class="single-skel-body">
+      <div class="single-skel-line wide"></div>
+      <div class="single-skel-line medium"></div>
+      <div class="single-skel-line wide"></div>
+      <div class="single-skel-line short"></div>
+    </div>
+  </div>
+ 
+  <!-- ══ MAIN ARTICLE ══ -->
+  <div id="articleWrap" style="display:none;">
+ 
+    <div class="single-layout">
+ 
+      <!-- ── ARTICLE ── -->
+      <article class="single-article">
+ 
+        <!-- Hero cover image (inside article, contained) -->
+        <div class="single-hero" id="heroWrap" style="display:none;">
+          <img id="authorImage" src="" alt="Cover image" class="single-hero-img" />
+        </div>
+ 
+        <!-- Meta: category chip + date -->
+        <div class="single-meta-top">
+          <span class="single-category-chip" id="categoryChip">Story</span>
+          <span class="single-meta-date" id="blogDate"></span>
+        </div>
+ 
+        <!-- Title -->
+        <h1 class="single-title" id="blogTitle"></h1>
+ 
+        <!-- Author row -->
+        <div class="single-author-row">
+          <div class="single-author-avatar" id="authorAvatar"></div>
+          <div class="single-author-info">
+            <span class="single-author-name" id="blogAuthor"></span>
+            <span class="single-author-sub">Author on Inkwell</span>
+          </div>
+          <!-- Stats inline -->
+          <div class="single-inline-stats">
+            <span class="single-stat-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="viewCount">0</span>
+            </span>
+            <span class="single-stat-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span id="likeCount">0</span>
+            </span>
+            <span class="single-stat-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span id="commentCount">0</span>
+            </span>
+          </div>
+        </div>
+ 
+        <!-- Divider -->
+        <hr class="single-divider" />
+ 
+        <!-- Body content -->
+        <div class="single-content" id="blogContent"></div>
+ 
+        <!-- Divider -->
+        <hr class="single-divider" />
+ 
+        <!-- Action bar -->
+        <div class="single-action-bar">
+          <button class="single-like-btn" id="likeBtn" aria-label="Like this post">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span id="likeCountBtn">0</span> Likes
+          </button>
+ 
+          <button class="single-share-btn" id="shareBtn" aria-label="Share this post">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            Share
+          </button>
+        </div>
+ 
+      </article>
+ 
+      <!-- ── COMMENTS SIDEBAR ── -->
+      <aside class="single-sidebar" aria-label="Comments">
+ 
+        <!-- Comment count header -->
+        <div class="single-comments-header">
+          <h2 class="single-comments-title">
+            Comments
+            <span class="single-comments-count" id="commentsBadge">0</span>
+          </h2>
+        </div>
+ 
+        <!-- Comment list -->
+        <div id="commentList" class="single-comment-list">
+          <!-- populated by JS -->
+        </div>
+ 
+        <!-- Add comment form -->
+        <div class="single-add-comment">
+          <h3 class="single-add-comment-title">Add a comment</h3>
+          <textarea
+            id="commentInput"
+            class="single-comment-input"
+            placeholder="Share your thoughts…"
+            rows="3"
+          ></textarea>
+          <button id="submitComment" class="single-submit-comment btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Post Comment
+          </button>
+        </div>
+ 
+      </aside>
+ 
+    </div>
+  </div>
+ 
+  <!-- ══ ERROR STATE ══ -->
+  <div id="errorWrap" class="single-error" style="display:none;">
+    <div class="single-error-card">
+      <div class="single-error-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h2>Post not found</h2>
+      <p>This story may have been removed or the link is broken.</p>
+      <a href="index.html" class="btn btn-primary">Back to feed</a>
+    </div>
+  </div>
+ 
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer single-footer">
+    <div class="footer-brand">Ink<span>well</span></div>
+    <p class="footer-copy">© 2026 Inkwell. All rights reserved.</p>
+  </footer>
+ 
+  <!-- ══ TOAST ══ -->
+  <div class="toast" id="toast"></div>
+ 
+  <!-- ══ JAVASCRIPT (original logic fully preserved + enhancements) ══ -->
+  <script>
+    /* ── URL param ── */
+    const urlParams = new URLSearchParams(window.location.search);
+    const blogId    = urlParams.get("id");
+    console.log("Blog ID:", blogId);
+ 
+    /* ── Toast helper (new) ── */
+    function showToast(msg, type) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast show " + (type || "");
+      setTimeout(() => { t.className = "toast"; }, 2800);
+    }
+ 
+    /* ── Skeleton helpers (new) ── */
+    function showSkeleton() {
+      document.getElementById("skeletonWrap").style.display = "block";
+      document.getElementById("articleWrap").style.display  = "none";
+      document.getElementById("errorWrap").style.display    = "none";
+    }
+ 
+    function showArticle() {
+      document.getElementById("skeletonWrap").style.display = "none";
+      document.getElementById("articleWrap").style.display  = "block";
+      document.getElementById("errorWrap").style.display    = "none";
+    }
+ 
+    function showError() {
+      document.getElementById("skeletonWrap").style.display = "none";
+      document.getElementById("articleWrap").style.display  = "none";
+      document.getElementById("errorWrap").style.display    = "block";
+    }
+ 
+    /* ── Author avatar helper (new) ── */
+    function avatarGradient(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+      const h1 = h % 360, h2 = (h1 + 48) % 360;
+      return `linear-gradient(135deg, hsl(${h1},62%,46%), hsl(${h2},52%,36%))`;
+    }
+ 
+    /* ══ ORIGINAL: updateView ══ */
+    async function updateView() {
+      await fetch(`http://127.0.0.1:8000/blogs/view-update/${blogId}/`);
+    }
+ 
+    updateView();
+ 
+    /* ══ ORIGINAL: fetchBlog ══ */
+    async function fetchBlog() {
+      showSkeleton();
+      try {
+        const response = await fetch(`http://127.0.0.1:8000/blogs/single-view/${blogId}/`);
+ 
+        if (!response.ok) {
+          throw new Error("Failed to fetch blog post");
+        }
+ 
+        const blog = await response.json();
+        console.log(blog);
+ 
+        /* ── ORIGINAL: comments ── */
+        getComment(blog.comments || []);
+ 
+        document.getElementById("blogTitle").innerText = blog.title || "";
+ 
+        /* ── ORIGINAL: author ── */
+        const authorName = `${blog.author?.first_name || "Unknown"} ${blog.author?.last_name || ""}`.trim();
+        document.getElementById("blogAuthor").innerText = authorName;
+ 
+        /* ── ORIGINAL: date ── */
+        document.getElementById("blogDate").innerText =
+          new Date(blog.created_at).toLocaleDateString("en-US", {
+            month: "long", day: "numeric", year: "numeric"
+          });
+ 
+        /* ── ORIGINAL: image ── */
+        const imgSrc = blog.profile_picture
+          ? (blog.profile_picture.indexOf("http") === 0
+              ? blog.profile_picture
+              : "http://127.0.0.1:8000" + blog.profile_picture)
+          : "";
+ 
+        const heroImg = document.getElementById("authorImage");
+        if (imgSrc) {
+          heroImg.src = imgSrc;
+          document.getElementById("heroWrap").style.display = "block";
+        }
+ 
+        /* ── ORIGINAL: counts ── */
+        document.getElementById("viewCount").innerText    = blog.view_count    || 0;
+        document.getElementById("likeCount").innerText    = blog.like_count    || 0;
+        document.getElementById("commentCount").innerText = blog.total_comments || 0;
+ 
+        /* ── NEW: sync like button count ── */
+        document.getElementById("likeCountBtn").innerText = blog.like_count || 0;
+        document.getElementById("commentsBadge").innerText = blog.total_comments || 0;
+ 
+        /* ── NEW: content rendered as paragraphs ── */
+        const contentEl = document.getElementById("blogContent");
+        const rawContent = blog.content || "";
+        contentEl.innerHTML = rawContent
+          .split(/\n\n+/)
+          .map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+          .join("");
+ 
+        /* ── NEW: author avatar — uses prfile_picture (typo in User model) ── */
+        const avatarEl   = document.getElementById("authorAvatar");
+        const initial    = authorName[0]?.toUpperCase() || "?";
+        const email      = blog.author?.email || authorName;
+        // Check both spellings defensively
+        const authorPicRaw = blog.author?.prfile_picture || blog.author?.profile_picture || "";
+        const authorPicSrc = authorPicRaw
+          ? (authorPicRaw.indexOf("http") === 0 ? authorPicRaw : "http://127.0.0.1:8000" + authorPicRaw)
+          : "";
+ 
+        if (authorPicSrc) {
+          // Show actual profile picture
+          avatarEl.innerHTML = `<img src="${authorPicSrc}" alt="${authorName}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />`;
+          avatarEl.style.background = "transparent";
+        } else {
+          // Fall back to gradient + initial
+          avatarEl.style.background = avatarGradient(email);
+          avatarEl.textContent      = initial;
+        }
+ 
+        /* ── NEW: set page title ── */
+        document.title = `${blog.title} — Inkwell`;
+ 
+        showArticle();
+ 
+      } catch (error) {
+        console.error("Error fetching blog:", error);
+        showError();
+      }
+    }
+ 
+    /* ══ ORIGINAL: deleteBlog ══ */
+    async function deleteBlog() {
+      if (confirm("Are you sure you want to delete this blog post?")) {
+        try {
+          const response = await fetch(`http://127.0.0.1:8000/blogs/${blogId}/`, {
+            method: "DELETE",
+          });
+ 
+          if (response.ok) {
+            alert("Blog deleted successfully!");
+            window.location.href = "index.html";
+          } else {
+            alert("Failed to delete blog.");
+          }
+        } catch (error) {
+          console.error("Error deleting blog:", error);
+        }
+      }
+    }
+ 
+    /* ══ ORIGINAL: updateBlog ══ */
+    function updateBlog() {
+      window.location.href = `updateblog.html?id=${blogId}`;
+    }
+ 
+    /* ══ ORIGINAL: getComment ══ */
+    function getComment(comments) {
+      const commentList = document.getElementById("commentList");
+      commentList.innerHTML = "";
+ 
+      if (comments.length === 0) {
+        commentList.innerHTML = `
+          <div class="single-comments-empty">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <p>No comments yet. Be the first!</p>
+          </div>`;
+        return;
+      }
+ 
+      comments.forEach(oneComment => {
+        const comment = document.createElement("div");
+        comment.className = "single-comment-item";
+ 
+        /* NEW: nicer comment card while keeping original data intact */
+        const authorName  = oneComment.author
+          ? `${oneComment.author.first_name || ""} ${oneComment.author.last_name || ""}`.trim()
+          : `User #${oneComment.id}`;
+        const initial     = (authorName[0] || "?").toUpperCase();
+        const email       = oneComment.author?.email || authorName;
+        const avatarBg    = avatarGradient(email);
+        // Check both spellings defensively
+        const picRaw      = oneComment.author?.prfile_picture || oneComment.author?.profile_picture || "";
+        const picSrc      = picRaw
+          ? (picRaw.indexOf("http") === 0 ? picRaw : "http://127.0.0.1:8000" + picRaw)
+          : "";
+        const avatarContent = picSrc
+          ? `<img src="${picSrc}" alt="${authorName}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />`
+          : initial;
+        const avatarStyle = picSrc ? 'background:transparent' : `background:${avatarBg}`;
+ 
+        comment.innerHTML = `
+          <div class="single-comment-avatar" style="${avatarStyle}">${avatarContent}</div>
+          <div class="single-comment-body">
+            <div class="single-comment-header">
+              <span class="single-comment-author">${authorName}</span>
+            </div>
+            <p class="single-comment-text">${oneComment.content}</p>
+          </div>`;
+ 
+        commentList.appendChild(comment);
+      });
+    }
+ 
+    /* ══ ORIGINAL: submitComment ══ */
+    async function submitComment() {
+      const commentContent = document.getElementById("commentInput").value.trim();
+ 
+      if (commentContent === "") {
+        alert("Comment cannot be empty!");
+        return;
+      }
+ 
+      try {
+        const response = await fetch(`http://127.0.0.1:8000/blogs/comment/${blogId}/`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${localStorage.getItem("token")}`
+          },
+          body: JSON.stringify({ content: commentContent })
+        });
+ 
+        if (response.ok) {
+          /* NEW: append styled comment card */
+          const commentList = document.getElementById("commentList");
+ 
+          /* Remove empty state if present */
+          const emptyEl = commentList.querySelector(".single-comments-empty");
+          if (emptyEl) emptyEl.remove();
+ 
+          const comment = document.createElement("div");
+          comment.className = "single-comment-item";
+          comment.innerHTML = `
+            <div class="single-comment-avatar" style="background:linear-gradient(135deg,#c0392b,#e67e73)">Y</div>
+            <div class="single-comment-body">
+              <div class="single-comment-header">
+                <span class="single-comment-author">You</span>
+              </div>
+              <p class="single-comment-text">${commentContent}</p>
+            </div>`;
+ 
+          commentList.appendChild(comment);
+ 
+          /* Update counts */
+          const badge = document.getElementById("commentsBadge");
+          const countEl = document.getElementById("commentCount");
+          badge.textContent  = parseInt(badge.textContent  || 0) + 1;
+          countEl.textContent = parseInt(countEl.textContent || 0) + 1;
+ 
+          showToast("Comment posted!", "success");
+          document.getElementById("commentInput").value = "";
+ 
+        } else {
+          alert("Failed to add comment.");
+        }
+      } catch (error) {
+        console.error("Error adding comment:", error);
+      }
+    }
+ 
+ 
+    /* ── Like button — wired to API: GET like-update/<id>/ ── */
+    let likeInProgress = false;
+ 
+    document.getElementById("likeBtn").addEventListener("click", async function () {
+      if (likeInProgress) return;
+      likeInProgress = true;
+ 
+      const btn       = this;
+      const countBtn  = document.getElementById("likeCountBtn");
+      const countStat = document.getElementById("likeCount");
+ 
+      // Optimistic UI — increment immediately (API only increments, no toggle)
+      const current = parseInt(countBtn.textContent, 10) || 0;
+      countBtn.textContent  = current + 1;
+      countStat.textContent = current + 1;
+      btn.classList.add("liked");
+ 
+      try {
+        const response = await fetch(`http://127.0.0.1:8000/blogs/like-update/${blogId}/`, {
+          method: "GET"
+        });
+ 
+        if (response.ok) {
+          showToast("Post liked! ❤️", "success");
+          // Disable button after liking so user can't spam
+          btn.disabled = true;
+          btn.title = "You already liked this post";
+        } else {
+          // Revert on failure
+          btn.classList.remove("liked");
+          countBtn.textContent  = current;
+          countStat.textContent = current;
+          showToast("Could not like this post.", "error");
+        }
+      } catch (err) {
+        // Revert on network error
+        btn.classList.remove("liked");
+        countBtn.textContent  = current;
+        countStat.textContent = current;
+        showToast("Network error.", "error");
+      } finally {
+        likeInProgress = false;
+      }
+    });
+ 
+    /* ── NEW: share button ── */
+    document.getElementById("shareBtn").addEventListener("click", function () {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast("Link copied!", "success");
+      }).catch(() => showToast("Could not copy link.", "error"));
+    });
+ 
+    /* ══ ORIGINAL: event listeners ══ */
+    document.getElementById("submitComment").addEventListener("click", submitComment);
+ 
+    fetchBlog();
+  </script>
+ 
+</body>
+</html>
+ 
